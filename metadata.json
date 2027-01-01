@@ -1,0 +1,8 @@
+{
+  "name": "Remix PX Proxmox Management Panel",
+  "description": "Enterprise Proxmox VE cloud and virtual infrastructure management platform for KVM virtual machines and LXC containers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

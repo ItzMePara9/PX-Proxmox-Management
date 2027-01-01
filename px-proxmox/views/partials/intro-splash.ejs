@@ -1,0 +1,156 @@
+<%
+  const __introBrand = (typeof seoCtx !== 'undefined' && seoCtx && seoCtx.siteName) ? seoCtx.siteName : 'PX Proxmox';
+  const __introLogo = (typeof settings !== 'undefined' && settings && settings.site_icon) ? settings.site_icon : '';
+%>
+<!-- Monochrome Control Panel Intro Splash -->
+<div id="pxIntroSplash" class="px-intro-splash" role="dialog" aria-label="Welcome to Control Panel" aria-hidden="true">
+  <div class="px-intro-bg-glow" aria-hidden="true"></div>
+  <div class="px-intro-grid" aria-hidden="true"></div>
+  <div class="px-intro-scanlines" aria-hidden="true"></div>
+  <div class="px-intro-laser" aria-hidden="true"></div>
+  <div class="px-intro-embers" id="pxIntroEmbers" aria-hidden="true"></div>
+
+  <!-- Corner HUD Brackets -->
+  <span class="px-intro-corner tl" aria-hidden="true"></span>
+  <span class="px-intro-corner tr" aria-hidden="true"></span>
+  <span class="px-intro-corner bl" aria-hidden="true"></span>
+  <span class="px-intro-corner br" aria-hidden="true"></span>
+
+  <div class="px-intro-center">
+    <div class="px-intro-emblem" aria-hidden="true">
+      <div class="px-intro-ring ring-a"></div>
+      <div class="px-intro-ring ring-b"></div>
+      <div class="px-intro-ring-core">
+        <% if (__introLogo) { %>
+          <img src="<%= __introLogo %>" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="px-intro-fallback-mark" style="display:none"><%= (__introBrand || 'PX').slice(0, 2).toUpperCase() %></span>
+        <% } else { %>
+          <span class="px-intro-fallback-mark" style="display:flex"><%= (__introBrand || 'PX').slice(0, 2).toUpperCase() %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="px-intro-kicker">
+      <span class="px-intro-dot"></span>
+      <span id="pxIntroStatus">INITIALIZING CONTROL CORE</span>
+      <span class="px-intro-cursor">_</span>
+    </div>
+
+    <h1 class="px-intro-brand" data-text="<%= __introBrand %>"><%= __introBrand %></h1>
+
+    <div class="px-intro-welcome">
+      <span>Welcome to Control Panel</span>
+      <i class="px-intro-welcome-line" aria-hidden="true"></i>
+    </div>
+
+    <div class="px-intro-progress" aria-hidden="true">
+      <div class="px-intro-progress-fill" id="pxIntroBar"></div>
+    </div>
+  </div>
+
+  <button type="button" class="px-intro-skip" id="pxIntroSkipBtn" aria-label="Skip intro animation">Skip Intro</button>
+</div>
+
+<script>
+  (function () {
+    var splash = document.getElementById("pxIntroSplash");
+    if (!splash) return;
+
+    var FORCE_KEY = "px_force_intro";
+    var SEEN_KEY = "px_intro_seen_v1";
+
+    function shouldPlay() {
+      try {
+        if (sessionStorage.getItem(FORCE_KEY) === "1") return true;
+        if (!sessionStorage.getItem(SEEN_KEY)) return true;
+      } catch (_) {
+        return true;
+      }
+      return false;
+    }
+
+    // Hook fetch so every fresh login/register/2FA completion triggers the intro
+    if (typeof window.fetch === "function" && !window.__pxIntroFetchHooked) {
+      window.__pxIntroFetchHooked = true;
+      var origFetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        var method = ((init && init.method) || "GET").toUpperCase();
+        return origFetch(input, init).then(function (res) {
+          try {
+            if (
+              res && res.ok && method === "POST" &&
+              /\/api\/auth\/(login|register|2fa\/verify)|\/api\/auth\/2fa/.test(url)
+            ) {
+              res.clone().json().then(function (data) {
+                if (data && !data.requires2FA) {
+                  try { sessionStorage.setItem(FORCE_KEY, "1"); } catch (_) {}
+                }
+              }).catch(function () {});
+            }
+          } catch (_) {}
+          return res;
+        });
+      };
+    }
+
+    if (!shouldPlay()) {
+      splash.style.display = "none";
+      splash.remove();
+      return;
+    }
+
+    try {
+      sessionStorage.removeItem(FORCE_KEY);
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch (_) {}
+
+    // Activate intro immediately before paint
+    splash.classList.add("is-active");
+    splash.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("px-intro-lock");
+
+    // Populate subtle monochrome floating particles
+    var embers = document.getElementById("pxIntroEmbers");
+    if (embers) {
+      for (var i = 0; i < 14; i++) {
+        var sp = document.createElement("span");
+        sp.className = "px-intro-ember";
+        sp.style.left = (Math.random() * 100).toFixed(1) + "%";
+        sp.style.animationDelay = (Math.random() * 1.4).toFixed(2) + "s";
+        sp.style.animationDuration = (1.6 + Math.random() * 1.8).toFixed(2) + "s";
+        var sz = (1.5 + Math.random() * 2.5).toFixed(1) + "px";
+        sp.style.width = sz;
+        sp.style.height = sz;
+        embers.appendChild(sp);
+      }
+    }
+
+    var statusEl = document.getElementById("pxIntroStatus");
+    var t1 = setTimeout(function () { if (statusEl) statusEl.textContent = "READY · ACCESS GRANTED"; }, 750);
+
+    var dismissed = false;
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(t1);
+      clearTimeout(autoTimer);
+      splash.classList.add("is-exiting");
+      document.documentElement.classList.remove("px-intro-lock");
+      setTimeout(function () {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 460);
+    }
+
+    var autoTimer = setTimeout(dismissIntro, 1550);
+    var skipBtn = document.getElementById("pxIntroSkipBtn");
+    if (skipBtn) skipBtn.addEventListener("click", function (e) { e.stopPropagation(); dismissIntro(); });
+    splash.addEventListener("click", dismissIntro);
+    document.addEventListener("keydown", function onKey(e) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        document.removeEventListener("keydown", onKey);
+        dismissIntro();
+      }
+    });
+  })();
+</script>

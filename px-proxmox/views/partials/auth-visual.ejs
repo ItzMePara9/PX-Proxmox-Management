@@ -1,0 +1,70 @@
+<%
+  const brandName = (seoCtx && seoCtx.siteName) ? seoCtx.siteName : "PX Proxmox";
+  const brandLogo = (settings && settings.site_icon) ? settings.site_icon : "";
+%>
+<aside class="px-auth-visual" aria-hidden="false">
+  <!-- Starry Pixel Mountain Backdrop -->
+  <img src="/assets/brand/px-voxel-sky.jpg" alt="" class="px-auth-visual-img" referrerpolicy="no-referrer" aria-hidden="true">
+  <div class="px-auth-visual-scrim" aria-hidden="true"></div>
+
+  <!-- Twinkling Stars -->
+  <div class="px-auth-stars" aria-hidden="true">
+    <span class="px-auth-star" style="top:12%;left:22%;animation-delay:0.2s"></span>
+    <span class="px-auth-star" style="top:18%;left:68%;animation-delay:1.1s"></span>
+    <span class="px-auth-star" style="top:28%;left:82%;animation-delay:0.7s"></span>
+    <span class="px-auth-star" style="top:9%;left:48%;animation-delay:1.8s"></span>
+    <span class="px-auth-star" style="top:36%;left:14%;animation-delay:2.3s"></span>
+    <span class="px-auth-star" style="top:24%;left:42%;animation-delay:0.5s"></span>
+    <span class="px-auth-star" style="top:42%;left:88%;animation-delay:1.5s"></span>
+    <span class="px-auth-star" style="top:15%;left:90%;animation-delay:2.1s"></span>
+  </div>
+
+  <!-- Swinging Monkey on Vine (Top-Left Corner) -->
+  <%- include('./voxel-decor', { mode: 'auth' }) %>
+
+  <div class="px-auth-visual-top">
+    <a href="/login" class="px-auth-visual-brand">
+      <% if (brandLogo) { %>
+        <img src="<%= brandLogo %>" alt="<%= brandName %>" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <% } else { %>
+        <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#141418;border:1px solid rgba(255,255,255,0.2);color:#f4f4f5;font-size:11px;font-weight:800;letter-spacing:-0.04em">PX</span>
+      <% } %>
+      <span><%= brandName %></span>
+    </a>
+  </div>
+
+  <div class="px-auth-visual-hero-split">
+    <!-- Floating Minecraft-Style Watchtower Cottage Island -->
+    <div class="px-voxel-island-stage px-auth-visual-island px-voxel-parallax" aria-hidden="true">
+      <div class="px-voxel-island-glow"></div>
+      <img src="/assets/brand/px-voxel-island.png?v=2" alt="" class="px-voxel-island-img" referrerpolicy="no-referrer">
+    </div>
+
+    <h2 class="px-auth-visual-headline">Unified control for your cloud.</h2>
+    <p class="px-auth-visual-copy">Provision KVM virtual machines and LXC containers, monitor real-time hypervisor capacity, and open graphical or terminal consoles instantly.</p>
+
+    <div class="px-auth-pill-row">
+      <span class="px-auth-glass-pill is-light">KVM &amp; LXC Ready</span>
+      <span class="px-auth-glass-pill">noVNC &amp; SSH</span>
+      <span class="px-auth-glass-pill">Discord 2FA</span>
+    </div>
+  </div>
+</aside>
+<script>
+  (function () {
+    var stage = document.querySelector(".px-voxel-parallax");
+    var host = document.querySelector(".px-auth-visual");
+    if (!stage || !host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    host.addEventListener("pointermove", function (e) {
+      var r = host.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      var y = ((e.clientY - r.top) / r.height - 0.5) * -10;
+      stage.style.setProperty("--px-tilt-x", y.toFixed(2) + "deg");
+      stage.style.setProperty("--px-tilt-y", x.toFixed(2) + "deg");
+    });
+    host.addEventListener("pointerleave", function () {
+      stage.style.setProperty("--px-tilt-x", "0deg");
+      stage.style.setProperty("--px-tilt-y", "0deg");
+    });
+  })();
+</script>

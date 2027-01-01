@@ -1,0 +1,124 @@
+<script>
+  (function () {
+    // Inline "Show" / "Hide" password toggle
+    document.querySelectorAll(".px-pwd-text-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var input = targetId ? document.getElementById(targetId) : null;
+        if (!input) return;
+        var reveal = input.type === "password";
+        input.type = reveal ? "text" : "password";
+        btn.textContent = reveal ? "Hide" : "Show";
+        btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+      });
+    });
+
+    // Social OAuth popup flow (Google & GitHub)
+    var buttons = document.querySelectorAll("[data-oauth-provider]");
+    if (!buttons.length) return;
+
+    var errBox = document.getElementById("pxSocialAuthError");
+    var activePopup = null;
+    var pollTimer = null;
+
+    function showErr(msg) {
+      if (errBox) {
+        errBox.textContent = msg;
+        errBox.style.display = "block";
+      } else if (typeof window.toast === "function") {
+        window.toast(msg, "error");
+      }
+    }
+    function clearErr() {
+      if (errBox) {
+        errBox.textContent = "";
+        errBox.style.display = "none";
+      }
+    }
+    function stopPoll() {
+      if (pollTimer !== null) {
+        window.clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+    function setBusy(busyBtn, busy) {
+      buttons.forEach(function (b) { b.disabled = busy; });
+      if (busyBtn) {
+        if (busy) {
+          busyBtn.setAttribute("data-orig-html", busyBtn.innerHTML);
+          busyBtn.textContent = "Connecting…";
+        } else {
+          var orig = busyBtn.getAttribute("data-orig-html");
+          if (orig) busyBtn.innerHTML = orig;
+        }
+      }
+    }
+
+    window.addEventListener("message", function (event) {
+      if (event.origin !== window.location.origin) return;
+      if (!activePopup || event.source !== activePopup) return;
+      var data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "OAUTH_AUTH_SUCCESS") {
+        stopPoll();
+        activePopup = null;
+        try { sessionStorage.setItem("px_force_intro", "1"); } catch (_) {}
+        window.location.href = data.redirectTo || "/";
+      } else if (data.type === "OAUTH_AUTH_ERROR") {
+        stopPoll();
+        activePopup = null;
+        setBusy(null, false);
+        buttons.forEach(function (b) {
+          var orig = b.getAttribute("data-orig-html");
+          if (orig) b.innerHTML = orig;
+        });
+        showErr(data.error || "Sign-in was canceled or failed.");
+      }
+    });
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        var provider = btn.getAttribute("data-oauth-provider");
+        if (!provider) return;
+        clearErr();
+        var rememberEl = document.getElementById("loginRememberInput");
+        var remember = rememberEl && rememberEl.checked ? "1" : "0";
+        setBusy(btn, true);
+        try {
+          var resp = await fetch("/api/auth/oauth/" + encodeURIComponent(provider) + "/url?remember=" + remember, {
+            credentials: "include"
+          });
+          var json = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !json.url) {
+            throw new Error(json.error || "Provider is not configured yet.");
+          }
+          var popup = window.open(json.url, "px_oauth_popup", "width=560,height=680");
+          if (!popup) {
+            throw new Error("Popup was blocked. Please allow popups for this site and try again.");
+          }
+          activePopup = popup;
+          stopPoll();
+          pollTimer = window.setInterval(async function () {
+            if (!popup.closed) return;
+            stopPoll();
+            activePopup = null;
+            setBusy(btn, false);
+            try {
+              var st = await fetch("/api/auth/oauth/status", { credentials: "include" });
+              if (st.ok) {
+                var sData = await st.json();
+                if (sData && sData.connected) {
+                  try { sessionStorage.setItem("px_force_intro", "1"); } catch (_) {}
+                  window.location.href = (sData.user && sData.user.role === "admin") ? "/admin" : "/";
+                }
+              }
+            } catch (_) {}
+          }, 500);
+        } catch (err) {
+          setBusy(btn, false);
+          showErr(err && err.message ? err.message : "Could not start social sign-in.");
+        }
+      });
+    });
+  })();
+</script>

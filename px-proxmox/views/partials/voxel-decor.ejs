@@ -1,0 +1,73 @@
+<%
+  const __mode = typeof mode !== 'undefined' ? mode : 'dash';
+  const __monkeyClass = __mode === 'auth' ? 'is-auth' : 'is-dash';
+%>
+<!-- Animated Monkey Hanging from a Swinging Vine -->
+<div class="px-vine-monkey <%= __monkeyClass %>" aria-hidden="true">
+  <svg viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <!-- Hanging Vine -->
+    <path d="M48 -2 C46 32, 54 62, 50 100 C48 122, 52 140, 49 162" stroke="#2d7a47" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48 -2 C46 32, 54 62, 50 100" stroke="#4ade80" stroke-opacity="0.38" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Swaying Vine Leaves -->
+    <path class="px-vine-leaf" d="M49 26 C64 20, 74 26, 68 36 C60 39, 52 34, 49 26Z" fill="#2f9e53"/>
+    <path class="px-vine-leaf leaf-b" d="M49 48 C34 42, 23 48, 29 58 C37 61, 45 56, 49 48Z" fill="#258444"/>
+    <path class="px-vine-leaf" d="M51 74 C66 69, 76 76, 69 84 C61 87, 54 81, 51 74Z" fill="#34b35e"/>
+    <path class="px-vine-leaf leaf-b" d="M50 148 C36 144, 28 150, 33 158 C40 160, 47 156, 50 148Z" fill="#258444"/>
+
+    <!-- Monkey Tail (animated curl wag) -->
+    <path class="px-monkey-tail" d="M68 128 C92 126, 108 140, 102 158 C97 170, 84 170, 82 160 C80 153, 88 150, 91 155" stroke="#6b4226" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- Legs -->
+    <path d="M55 138 C50 152, 43 158, 42 166" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/>
+    <path d="M69 138 C76 150, 83 154, 80 166" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Feet -->
+    <ellipse cx="41" cy="168" rx="6" ry="4" fill="#d9a574"/>
+    <ellipse cx="80" cy="168" rx="6" ry="4" fill="#d9a574"/>
+
+    <!-- Arms reaching up to grip the vine -->
+    <path d="M52 108 C42 96, 44 82, 49 78" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/>
+    <path d="M70 108 C70 92, 58 88, 52 84" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Hands gripping vine -->
+    <circle cx="49" cy="78" r="5" fill="#d9a574"/>
+    <circle cx="51" cy="85" r="5" fill="#d9a574"/>
+
+    <!-- Torso -->
+    <ellipse cx="62" cy="124" rx="17" ry="20" fill="#7c4d2b"/>
+    <ellipse cx="62" cy="126" rx="11" ry="14" fill="#e6be92"/>
+
+    <!-- Ears -->
+    <circle cx="42" cy="100" r="8" fill="#6b4226"/>
+    <circle cx="42" cy="100" r="4.8" fill="#e6be92"/>
+    <circle cx="82" cy="100" r="8" fill="#6b4226"/>
+    <circle cx="82" cy="100" r="4.8" fill="#e6be92"/>
+
+    <!-- Head -->
+    <circle cx="62" cy="100" r="19" fill="#7c4d2b"/>
+    <!-- Fur tuft -->
+    <path d="M56 82 C59 75, 65 75, 67 82" stroke="#6b4226" stroke-width="5" stroke-linecap="round"/>
+    <!-- Face mask -->
+    <ellipse cx="55" cy="98" rx="8.5" ry="7.5" fill="#f0cba3"/>
+    <ellipse cx="69" cy="98" rx="8.5" ry="7.5" fill="#f0cba3"/>
+    <ellipse cx="62" cy="106" rx="13" ry="9" fill="#f0cba3"/>
+
+    <!-- Blinking Eyes -->
+    <g class="px-monkey-eyes">
+      <circle cx="56" cy="97.5" r="2.8" fill="#18120e"/>
+      <circle cx="57" cy="96.5" r="0.9" fill="#ffffff"/>
+      <circle cx="68" cy="97.5" r="2.8" fill="#18120e"/>
+      <circle cx="69" cy="96.5" r="0.9" fill="#ffffff"/>
+    </g>
+
+    <!-- Cute nose & happy smile -->
+    <ellipse cx="60" cy="104.5" rx="1.2" ry="1" fill="#4a2b16"/>
+    <ellipse cx="64" cy="104.5" rx="1.2" ry="1" fill="#4a2b16"/>
+    <path d="M56 109.5 Q62 114.5 68 109.5" stroke="#4a2b16" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Cheek blush -->
+    <ellipse cx="50" cy="105" rx="2.6" ry="1.4" fill="#f472b6" opacity="0.45"/>
+    <ellipse cx="74" cy="105" rx="2.6" ry="1.4" fill="#f472b6" opacity="0.45"/>
+  </svg>
+</div>

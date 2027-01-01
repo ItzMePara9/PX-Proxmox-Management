@@ -1,0 +1,26 @@
+<%- include('../partials/head', { pageTitle: 'Infrastructure Overview — ' + seoCtx.siteTitle }) %>
+<%- include('../partials/header', { portalMode: 'admin', activeTab: 'overview' }) %>
+<div class="convoy-page-head">
+  <div>
+    <h1>Infrastructure Overview</h1>
+    <p>Cluster capacity, hypervisor health, virtual servers, and diagnostics.</p>
+  </div>
+</div>
+<div class="convoy-kpi-grid">
+  <div class="convoy-kpi-card">
+    <div class="convoy-kpi-label">Virtual Servers</div>
+    <div class="convoy-kpi-val"><%= typeof initialStats !== 'undefined' ? initialStats.servers : '—' %></div>
+    <div class="convoy-kpi-sub">Loading live state…</div>
+  </div>
+  <div class="convoy-kpi-card">
+    <div class="convoy-kpi-label">Proxmox Nodes</div>
+    <div class="convoy-kpi-val"><%= typeof initialStats !== 'undefined' ? initialStats.nodes : '—' %></div>
+    <div class="convoy-kpi-sub">Connected hypervisors</div>
+  </div>
+  <div class="convoy-kpi-card">
+    <div class="convoy-kpi-label">Panel Version</div>
+    <div class="convoy-kpi-val"><%= typeof initialStats !== 'undefined' && initialStats.panelVersion ? initialStats.panelVersion : 'v3.1' %></div>
+    <div class="convoy-kpi-sub">Checking release status…</div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

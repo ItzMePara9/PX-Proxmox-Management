@@ -1,0 +1,96 @@
+<%- include('../partials/head', { pageTitle: 'Create Account — ' + seoCtx.siteTitle, noindex: true }) %>
+<%
+  const brandName = (seoCtx && seoCtx.siteName) ? seoCtx.siteName : "PX Proxmox";
+  const brandLogo = (settings && settings.site_icon) ? settings.site_icon : "";
+  const gEnabled = Boolean(settings && settings.oauth_google_enabled);
+  const ghEnabled = Boolean(settings && settings.oauth_github_enabled);
+%>
+<div id="root">
+  <div class="px-auth-layout">
+    <%- include('../partials/auth-visual') %>
+    <main class="px-auth-pane px-hx-pane">
+      <div class="px-auth-pane-island" aria-hidden="true">
+        <div class="px-voxel-island-stage" style="width:100%">
+          <div class="px-voxel-island-glow"></div>
+          <img src="/assets/brand/px-voxel-island.png?v=2" alt="" class="px-voxel-island-img" referrerpolicy="no-referrer">
+        </div>
+      </div>
+
+      <div class="px-auth-pane-top">
+        <a href="/login" class="px-auth-mobile-brand">
+          <% if (brandLogo) { %>
+            <img src="<%= brandLogo %>" alt="<%= brandName %>" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+          <% } else { %>
+            <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#141418;border:1px solid rgba(255,255,255,0.2);color:#f4f4f5;font-size:10px;font-weight:800;letter-spacing:-0.04em">PX</span>
+          <% } %>
+          <span><%= brandName %></span>
+        </a>
+        <span style="margin-left:auto"></span>
+        <button type="button" class="px-icon-btn" id="pxTopThemeToggle" title="Switch light or dark theme" aria-label="Switch light or dark theme">
+          <svg class="px-theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="px-theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/></svg>
+        </button>
+      </div>
+
+      <div class="px-auth-form-wrap px-hx-wrap">
+        <div class="px-hx-segmented" role="tablist" aria-label="Authentication mode">
+          <a href="/login" class="px-hx-seg-btn" role="tab" aria-selected="false">Sign in</a>
+          <a href="/register" class="px-hx-seg-btn is-active" role="tab" aria-selected="true">Create account</a>
+        </div>
+
+        <h1 class="px-hx-heading">Create your account</h1>
+
+        <div class="px-hx-social-grid">
+          <button type="button" class="px-hx-social-btn <%= gEnabled ? '' : 'is-unconfigured' %>" data-oauth-provider="google" title="<%= gEnabled ? 'Continue with Google' : 'Configure Google OAuth in Admin → Platform Settings' %>">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            <span>Google</span>
+          </button>
+
+          <button type="button" class="px-hx-social-btn <%= ghEnabled ? '' : 'is-unconfigured' %>" data-oauth-provider="github" title="<%= ghEnabled ? 'Continue with GitHub' : 'Configure GitHub OAuth in Admin → Platform Settings' %>">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </button>
+        </div>
+
+        <div id="pxSocialAuthError" class="px-hx-error" role="alert" style="display:none"></div>
+
+        <% if (!allowRegistration) { %>
+          <div class="px-hx-closed">
+            Email registration is currently disabled by the administrator. Use an enabled social login above or <a href="/login">sign in</a> with an existing account.
+          </div>
+        <% } else { %>
+          <div class="px-hx-divider"><span>or use your email</span></div>
+
+          <form id="registerForm" class="px-hx-form">
+            <div class="px-hx-field">
+              <label for="regUsername">Name</label>
+              <input id="regUsername" name="username" required minlength="3" maxlength="32" autocomplete="username" placeholder="" autofocus>
+            </div>
+
+            <div class="px-hx-field">
+              <label for="regEmail">Email</label>
+              <input id="regEmail" name="email" type="email" required autocomplete="email" placeholder="">
+            </div>
+
+            <div class="px-hx-field">
+              <label for="regPassInput">Password, at least 8 characters</label>
+              <div class="px-hx-pwd-wrap">
+                <input id="regPassInput" name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="">
+                <button type="button" class="px-pwd-text-toggle" data-target="regPassInput" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <button class="px-hx-submit" id="regSubmitBtn" type="submit">Create account</button>
+          </form>
+        <% } %>
+      </div>
+
+      <div class="px-auth-pane-foot">
+        <span>&copy; <%= new Date().getFullYear() %> <%= brandName %></span>
+        <span>Proxmox VE Management</span>
+      </div>
+    </main>
+  </div>
+</div>
+<%- include('../partials/social-auth-script') %>
+<%- include('../partials/footer', { noShell: true }) %>

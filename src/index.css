@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   PX Infrastructure Studio — Graphite Carbon & Signal Teal Design System
+   Completely distinct from classic obsidian/white sidebar panels.
+   Full-bleed background media automatically enables frosted glass surfaces
+   across the entire viewport (navigation, panels, tables, auth, modals).
+   ========================================================================== */
+
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light: Architectural Alabaster & Deep Teal */
+  --canvas: #f3f5f7;
+  --sheet: #ffffff;
+  --sheet-alt: #f7f9fa;
+  --sheet-hover: #edf1f4;
+  --rule: rgba(15, 23, 30, 0.09);
+  --rule-strong: rgba(15, 23, 30, 0.16);
+
+  --ink: #11181c;
+  --ink-secondary: #39464e;
+  --ink-muted: #65747e;
+
+  --signal: #0f766e;
+  --signal-hover: #0d9488;
+  --signal-wash: rgba(15, 118, 110, 0.1);
+  --signal-ink: #0f766e;
+
+  --ok: #047857;
+  --ok-wash: rgba(4, 120, 87, 0.1);
+  --warn: #b45309;
+  --warn-wash: rgba(180, 83, 9, 0.11);
+  --crit: #be123c;
+  --crit-wash: rgba(190, 18, 60, 0.1);
+
+  --bar-bg: rgba(255, 255, 255, 0.88);
+  --bar-ink: #11181c;
+  --bar-muted: #65747e;
+  --bar-rule: rgba(15, 23, 30, 0.09);
+
+  --glass-blur: 0px;
+}
+
+.dark {
+  /* Dark: Deep Graphite Carbon & Crisp Teal */
+  --canvas: #0b0d10;
+  --sheet: #12151a;
+  --sheet-alt: #171b21;
+  --sheet-hover: #1e232b;
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-strong: rgba(255, 255, 255, 0.15);
+
+  --ink: #f0f4f7;
+  --ink-secondary: #bcc6cf;
+  --ink-muted: #84929e;
+
+  --signal: #14b8a6;
+  --signal-hover: #2dd4bf;
+  --signal-wash: rgba(20, 184, 166, 0.14);
+  --signal-ink: #2dd4bf;
+
+  --ok: #34d399;
+  --ok-wash: rgba(52, 211, 153, 0.12);
+  --warn: #fbbf24;
+  --warn-wash: rgba(251, 191, 36, 0.13);
+  --crit: #fb7185;
+  --crit-wash: rgba(251, 113, 133, 0.14);
+
+  --bar-bg: rgba(14, 17, 22, 0.82);
+  --bar-ink: #f0f4f7;
+  --bar-muted: #84929e;
+  --bar-rule: rgba(255, 255, 255, 0.08);
+}
+
+/* Full-bleed background media mode: make shell & panels translucent frosted glass
+   so video/image wallpapers visibly cover the ENTIRE panel, not just main content. */
+html[data-has-bg="true"] {
+  --canvas: transparent;
+  --sheet: rgba(255, 255, 255, 0.78);
+  --sheet-alt: rgba(247, 249, 250, 0.72);
+  --sheet-hover: rgba(235, 241, 245, 0.85);
+  --bar-bg: rgba(255, 255, 255, 0.74);
+  --rule: rgba(15, 23, 30, 0.12);
+  --rule-strong: rgba(15, 23, 30, 0.2);
+  --glass-blur: 18px;
+}
+
+html.dark[data-has-bg="true"] {
+  --canvas: transparent;
+  --sheet: rgba(14, 18, 23, 0.7);
+  --sheet-alt: rgba(20, 25, 32, 0.68);
+  --sheet-hover: rgba(30, 37, 46, 0.78);
+  --bar-bg: rgba(10, 13, 17, 0.68);
+  --rule: rgba(255, 255, 255, 0.11);
+  --rule-strong: rgba(255, 255, 255, 0.19);
+  --glass-blur: 18px;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3f5f7;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0b0d10;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--signal);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted glass surface helper activated automatically when background media exists */
+.px-surface {
+  background-color: var(--sheet);
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+}
+
+.px-surface-alt {
+  background-color: var(--sheet-alt);
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+}
+
+.px-topbar {
+  background-color: var(--bar-bg);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+
+/* Minimal dark-friendly scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Preserve xterm.js & noVNC console rendering fidelity */
+.px-console-mount .xterm {
+  height: 100%;
+  width: 100%;
+}
+.px-console-mount .xterm-viewport {
+  overflow-y: auto !important;
+}
+.px-vnc-mount > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #000 !important;
+}
+.px-vnc-mount canvas {
+  outline: none !important;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
